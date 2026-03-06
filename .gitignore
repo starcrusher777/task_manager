@@ -1,0 +1,96 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.dll
+*.exe
+*.pdb
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+*.snupkg
+.nuget/packages/
+packages/
+
+# User-specific
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+*.sln.iml
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+
+# ASP.NET
+*.log
+*.vspscc
+*.vssscc
+.build/
+PublishProfiles/
+
+# Uploads (user content)
+uploads/
+**/uploads/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.env
+appsettings.*.local.json
+secrets.json
+
+# Node / Next.js (client)
+client/node_modules/
+client/.next/
+client/out/
+client/build/
+client/.pnp
+client/.pnp.js
+client/npm-debug.log*
+client/yarn-debug.log*
+client/yarn-error.log*
+client/.npm
+client/.yarn-integrity
+client/.env*.local
+
+# Testing
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+.nyc_output/
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Docker
+.docker/
+
+# Misc
+*.bak
+*.tmp
+*.temp
+*.swp
+*~
