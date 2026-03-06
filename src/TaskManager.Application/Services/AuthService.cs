@@ -39,9 +39,9 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponse> RegisterAsync(RegisterRequest request, CancellationToken ct = default)
     {
-        var (success, userId) = await _userStore.CreateUserAsync(request.Email, request.Password, request.DisplayName, ct);
+        var (success, userId, errors) = await _userStore.CreateUserAsync(request.Email, request.Password, request.DisplayName, ct);
         if (!success || userId == null)
-            throw new InvalidOperationException("Registration failed.");
+            throw new InvalidOperationException(errors.Count > 0 ? string.Join(" ", errors) : "Registration failed.");
 
         var user = await _userStore.FindByIdAsync(userId, ct);
         if (user == null)

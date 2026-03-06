@@ -44,7 +44,7 @@ Backend follows **Clean Architecture** with four layers:
 - ITaskHubNotifier (WebApi): TaskCreated, TaskUpdated, TaskDeleted, TaskMoved, ColumnUpdated, ColumnDeleted, CommentAdded
 
 ## Running
-- **API**: from solution root, run `dotnet run --project src/TaskManager.WebApi` (or set WebApi as startup). API: http://localhost:5000, Swagger: http://localhost:5000/swagger
+- **API**: from solution root, run `dotnet run --project src/TaskManager.WebApi` (or set WebApi as startup). API: http://localhost:5000, Swagger: http://localhost:5000/swagger. In Development, opening http://localhost:5000/ redirects to Swagger.
 - **Migrations**: `dotnet ef database update --project src/TaskManager.Infrastructure --startup-project src/TaskManager.WebApi`
 
 ## Conventions

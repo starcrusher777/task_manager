@@ -7,7 +7,7 @@ public interface IUserStore
 {
     Task<AuthUserInfo?> FindByEmailAsync(string email, CancellationToken ct = default);
     Task<AuthUserInfo?> FindByIdAsync(string userId, CancellationToken ct = default);
-    Task<(bool Success, string? UserId)> CreateUserAsync(string email, string password, string? displayName, CancellationToken ct = default);
+    Task<(bool Success, string? UserId, IReadOnlyList<string> Errors)> CreateUserAsync(string email, string password, string? displayName, CancellationToken ct = default);
     Task<bool> ValidatePasswordAsync(string email, string password, CancellationToken ct = default);
 }
 

@@ -41,7 +41,7 @@ public class UserStore : IUserStore
         };
     }
 
-    public async Task<(bool Success, string? UserId)> CreateUserAsync(string email, string password, string? displayName, CancellationToken ct = default)
+    public async Task<(bool Success, string? UserId, IReadOnlyList<string> Errors)> CreateUserAsync(string email, string password, string? displayName, CancellationToken ct = default)
     {
         var user = new ApplicationUser
         {
@@ -51,7 +51,10 @@ public class UserStore : IUserStore
             CreatedAt = DateTime.UtcNow
         };
         var result = await _userManager.CreateAsync(user, password);
-        return result.Succeeded ? (true, user.Id) : (false, null);
+        IReadOnlyList<string> errors = result.Succeeded
+            ? (IReadOnlyList<string>)Array.Empty<string>()
+            : result.Errors.Select(e => e.Description).ToList().AsReadOnly();
+        return result.Succeeded ? (true, user.Id, errors) : (false, null, errors);
     }
 
     public async Task<bool> ValidatePasswordAsync(string email, string password, CancellationToken ct = default)

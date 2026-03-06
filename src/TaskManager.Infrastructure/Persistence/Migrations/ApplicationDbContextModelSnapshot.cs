@@ -529,13 +529,13 @@ namespace TaskManager.Infrastructure.Persistence.Migrations
                     b.HasOne("TaskManager.Domain.Entities.Tag", null)
                         .WithMany()
                         .HasForeignKey("TagsId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("TaskManager.Domain.Entities.TaskItem", null)
                         .WithMany()
                         .HasForeignKey("TasksId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
                 });
 

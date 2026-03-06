@@ -299,8 +299,13 @@ Task Manager/
 
 **Backend** (`src/TaskManager.WebApi/appsettings*.json`):
 
-- `ConnectionStrings:DefaultConnection` — SQL Server connection string  
+- `ConnectionStrings:DefaultConnection` — SQL Server connection string (see below)  
 - `Jwt:Key` — secret (at least 32 characters), `Jwt:Issuer`, `Jwt:Audience`, `Jwt:DurationInMinutes`
+
+**Database (Development):** The default in `appsettings.Development.json` uses **LocalDB** (`(localdb)\mssqllocaldb`), which is installed with Visual Studio or Rider on Windows and does not require a separate SQL Server. If you use full SQL Server or SQL Express, set for example:
+- Full SQL Server (default instance): `Server=localhost;Database=TaskManager;Trusted_Connection=True;MultipleActiveResultSets=true`
+- SQL Express: `Server=.\SQLEXPRESS;Database=TaskManager;Trusted_Connection=True;MultipleActiveResultSets=true`
+- Docker (from `docker-compose`): `Server=localhost,1433;Database=TaskManager;User Id=sa;Password=TaskManager_Pass123;TrustServerCertificate=True`
 
 **Frontend** (`client/.env.local`):
 

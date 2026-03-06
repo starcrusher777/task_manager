@@ -70,8 +70,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(t => t.Tasks)
             .UsingEntity<Dictionary<string, object>>(
                 "TaskItemTag",
-                j => j.HasOne<Tag>().WithMany().HasForeignKey("TagsId"),
-                j => j.HasOne<TaskItem>().WithMany().HasForeignKey("TasksId"));
+                j => j.HasOne<Tag>().WithMany().HasForeignKey("TagsId").OnDelete(DeleteBehavior.NoAction),
+                j => j.HasOne<TaskItem>().WithMany().HasForeignKey("TasksId").OnDelete(DeleteBehavior.NoAction));
 
         builder.Entity<BoardMember>(e =>
         {
